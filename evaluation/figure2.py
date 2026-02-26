@@ -9,6 +9,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
+from tabicl import TabICLClassifier
 from tabpfn import TabPFNClassifier
 from tabpfn.constants import ModelVersion
 
@@ -73,11 +74,12 @@ def plot(name: str, generate_fun, N: int = 1600):
     classifiers = {
         "TabPFN-v2": TabPFNClassifier.create_default_for_version(ModelVersion.V2),
         "TabPFN-v2.5": TabPFNClassifier.create_default_for_version(ModelVersion.V2_5),
+        "TabICL-v2": TabICLClassifier(),
         "EquiTabPFN": EquiTabPFNClassifier(epoch=1200),
     }
     n_methods = len(classifiers)
 
-    fig, axes = plt.subplots(n_methods, 3, figsize=(7, 4.5))
+    fig, axes = plt.subplots(n_methods, 3, figsize=(7, n_methods * 1.5))
 
     # X_test = make_grid(1600)
     X_test = make_grid(N)
@@ -137,11 +139,9 @@ def plot(name: str, generate_fun, N: int = 1600):
 
 if __name__ == "__main__":
 
-    # load equipfn model
-
-    # plot(name="S2", generate_fun=make_S2)
-    # plt.tight_layout()
-    # plt.savefig(figure_path() / "boundary-s2.pdf")
+    plot(name="S2", generate_fun=make_S2)
+    plt.tight_layout()
+    plt.savefig(figure_path() / "boundary-s2.pdf")
     # plt.show()
 
     plot(
@@ -152,4 +152,4 @@ if __name__ == "__main__":
     plt.rcParams.update({"font.size": 10})
     plt.tight_layout()
     plt.savefig(figure_path() / "boundary-grid.pdf")
-    plt.show()
+    # plt.show()
